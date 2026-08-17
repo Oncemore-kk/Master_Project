@@ -1,0 +1,85 @@
+{
+  "_comment": "EUW Recook runtime configuration. It is normal for the registry to contain values: After clicking “Apply,” remember the type -> asset so it will be retained the next time you open the application. The default can be {}; after binding, a stub for the new type will be automatically generated.（不覆盖已绑）。要清空请用面板 Reset。",
+  "_fields": {
+    
+    "data_table_old_path": "The path to the most recently successfully parsed DataTable from a bound Layout HDA; when the current Layout output is missing, this takes precedence over `data_table_path` as a fallback.",
+    "prefer_layout_actor": "true = Prioritize using the currently bound Layout Actor to look up the table",
+    "managed_tag": "Tool-generated instance Actor tag prefix (used in conjunction with the id tag)",
+    "instance_folder": "Outliner folder name",
+    "position_scale": "Houdini m -> UE cm, default 100",
+    "axis_conversion": "Only support houdini_to_ue/null。houdini_to_ue = Y-up -> Z-up",
+    "hda_serial_cook": "true=Slate tick serial spawn",
+    "hda_spawn_batch_size": "Compatibility field; currently, HDA actually always instantiates only one at a time.",
+    "hda_spawn_gap_ticks": "Number of idle ticks between the completion of a single HDA and the next spawn",
+    "hda_cook_wait_ticks": "Maximum number of ticks to wait for a single HDA post-processing operation",
+    "hda_cook_idle_ticks": "settle: The number of consecutive idle ticks required for a determination (the mesh has appeared and is no longer busy); the default is 2; if leaks still occur, this value can be increased.",
+    "hda_destroy_cooldown_ticks": "After Full rebuild wait N ticks after deleting all instances and before the first spawn",
+    "hda_verify_pass": "true=After completion, only perform serial recooking for empty / true HE logo mesh",
+    
+    "child_param_folders": "List of Houdini folders that the HDA subcomponent allows to be exposed in the type-level parameter panel",
+    "param_filter": "Filter for Layout parameters exposed in the panel. Currently only supports mode=allowlist; allow_prefixes to allow, deny_prefixes to block engine/viewport parameters",
+    "houdini_forward_axis": "+x or +z",
+    "static_mesh_origin_mode": "Applies only to static_mesh. bottom_center=Aligns to the target point based on the center of the bounding box's bottom; asset_origin=Uses the asset's origin/pivot directly",
+    "param_map": "Parameter Name Mapping Table"
+  },
+  "_examples": {
+    "registry_param_map": {
+      "building": {
+        "kind": "hda",
+        "asset": "/Game/Path/To/BuildingHDA.BuildingHDA",
+        "param_map": {
+          "height": "euw_height",
+          "floor": [
+            "euw_building_floor",
+            "euw_floor",
+            "euw_floor_num"
+          ],
+          "floors": [
+            "euw_building_floor",
+            "euw_floor",
+            "euw_floor_num"
+          ],
+          "floor_num": [
+            "euw_building_floor",
+            "euw_floor",
+            "euw_floor_num"
+          ]
+        }
+      }
+    }
+  },
+  "data_table_path": "",
+  "data_table_old_path": "",
+  "prefer_layout_actor": true,
+  "managed_tag": "EUW_Managed",
+  "instance_folder": "EUW_Instances",
+  "position_scale": 100.0,
+  "axis_conversion": "houdini_to_ue",
+  "hda_serial_cook": true,
+  "hda_spawn_batch_size": 1,
+  "hda_spawn_gap_ticks": 2,
+  "hda_cook_wait_ticks": 45,
+  "hda_destroy_cooldown_ticks": 8,
+  "hda_verify_pass": true,
+  "hda_cook_timeout": 90.0,
+  "child_param_folders": [
+    "EUW"
+  ],
+  "param_filter": {
+    "mode": "allowlist",
+    "allow_prefixes": [
+      "euw_",
+      "EUW_"
+      
+      
+    ],
+    "deny_prefixes": [
+      "vm_",
+      "vport_",
+      "shop_",
+      "geo_",
+      "unreal_"
+    ]
+  },
+  "registry": {}
+}
